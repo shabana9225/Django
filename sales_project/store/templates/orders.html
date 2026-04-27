@@ -1,0 +1,60 @@
+<!-- <h1>Your Orders</h1>
+ 
+{% for order in orders %}
+<p>Order ID: {{ order.id }} - {{ order.created_at }}</p>
+{% endfor %}
+
+<div>
+<a href="/">Store</a> |
+<a href="/cart/">Cart</a> |
+<a href="/orders/">Orders</a> |
+
+    {% if user.is_authenticated %}
+
+        Hello {{ user.username }} |
+<a href="/logout/">Logout</a>
+
+    {% else %}
+<a href="/login/">Login</a>
+
+    {% endif %}
+</div>
+  -->
+
+<!-- <h1>Your Orders</h1>
+ 
+{% if orders %}
+
+    {% for order in orders %}
+<div style="border:1px solid black; margin:10px; padding:10px;">
+<h3>Order {{ forloop.counter }}</h3>
+ 
+            {% for item in order %}
+<p>{{ item.name }} - ${{ item.price }}</p>
+
+            {% endfor %}
+</div>
+
+    {% endfor %}
+
+{% else %}
+<p>No orders yet</p>
+
+{% endif %}
+ 
+<a href="/">Back to Store</a> -->
+<h1>Your Orders</h1>
+ 
+{% for order in orders %}
+<div>
+<h3>Order {{ forloop.counter }}</h3>
+ 
+        {% for item in order %}
+<p>{{ item.name }} - ${{ item.price }}</p>
+        {% endfor %}
+</div>
+{% empty %}
+<p>No orders yet</p>
+{% endfor %}
+
+<a href="{% url 'store' %}">← Go to Store</a>

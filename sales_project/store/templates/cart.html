@@ -1,0 +1,47 @@
+{% if cart %}
+    <table border="1">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+
+        {% for id, item in cart.items %}
+        <tr>
+            <td>{{ item.name }}</td>
+
+            <td>${{ item.price }}</td>
+
+            <td>
+                <a href="{% url 'decrement_cart' id %}">➖</a>
+
+                {{ item.qty }}
+
+                <a href="{% url 'increment_cart' id %}">➕</a>
+            </td>
+
+            <!-- ✅ FIXED ROW TOTAL -->
+            <td>${{ item.total }}</td>
+
+            <!-- 🗑️ DELETE BUTTON -->
+            <td>
+                <a href="{% url 'delete_from_cart' id %}"
+                   style="color:red;"
+                   onclick="return confirm('Remove this item?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total: ${{ total }}</h3>
+    <a href="{% url 'store' %}" class="btn">← Continue Shopping</a>
+    <a href="{% url 'checkout' %}" class="btn">Checkout</a>
+
+{% else %}
+    <p>Cart is empty</p>
+    <a href="{% url 'store' %}" class="btn">← Continue Shopping</a>
+{% endif %}

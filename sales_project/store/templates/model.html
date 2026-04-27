@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Oracle Product Inventory</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f9; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2a900; color: white; } /* Oracle Orange-ish */
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .price { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>Product Inventory (From Oracle DB)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.product_id }}</td>
+                <td>{{ p.product_name }}</td>
+                <td>{{ p.quantity }}</td>
+                <td class="price">${{ p.price }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No products found in Oracle.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
